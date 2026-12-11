@@ -1,0 +1,8 @@
+Twenty helpers. One voice over. Zero manual cuts.
+You record the audio, and the system will listen.
+It splits the story into scenes.
+Each scene goes to its own helper.
+Every helper follows the same style.
+Eight seconds per scene, instead of eight whole days.
+Why? Because they all work at once.
+Then one render. Done. Want to see it?

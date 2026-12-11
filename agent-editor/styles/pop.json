@@ -1,0 +1,14 @@
+{
+  "name": "pop",
+  "font": "Heebo",
+  "palette": [
+    {"bg": "#C6F135", "fg": "#0B0B0B", "hl": "#0B0B0B", "hlfg": "#C6F135"},
+    {"bg": "#F3EEE3", "fg": "#101010", "hl": "#C6F135", "hlfg": "#101010"},
+    {"bg": "#7B4DFF", "fg": "#FFFFFF", "hl": "#C6F135", "hlfg": "#101010"},
+    {"bg": "#101010", "fg": "#FFFFFF", "hl": "#C6F135", "hlfg": "#101010"},
+    {"bg": "#FF6A3D", "fg": "#101010", "hl": "#101010", "hlfg": "#FF6A3D"}
+  ],
+  "ease": {"pop": "back.out(2.2)", "slide": "power3.out"},
+  "sfx": {"gain": 0.5, "voice_gain": 1.0},
+  "emoji": {}
+}
