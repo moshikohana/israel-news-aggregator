@@ -23,3 +23,5 @@ brag-output/hist/hist-he.mp4
 brag-output/hist/.hyperframes/
 brag-output/hist/.*.hf-transaction-*/
 brag-output/hist/work-*/
+brag-output/wisdom/*.mp4
+brag-output/wisdom/.hyperframes/
