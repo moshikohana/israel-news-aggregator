@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Heebo";src:url("assets/fonts/Heebo.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#06101f}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Heebo",sans-serif;color:#eaf4ff;background:radial-gradient(90% 90% at 35% 45%,#12305a 0%,#0a1c36 55%,#050c18 100%)}
+#stage{position:absolute;left:0;top:0;width:1300px;height:1080px;overflow:hidden}
+#svg{position:absolute;left:0;top:0}
+#panel{position:absolute;left:1300px;top:0;width:620px;height:1080px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border-right:2px solid rgba(120,190,255,.25)}
+.card{position:absolute;right:56px;left:46px;top:170px;opacity:0;direction:rtl;text-align:right}
+.card .k{display:inline-block;font-size:30px;font-weight:700;letter-spacing:.02em;color:#06101f;background:#5cf0d2;border-radius:30px;padding:6px 22px}
+.card h2{font-size:76px;line-height:1.05;font-weight:900;margin-top:28px;color:#fff}
+.card p{font-size:38px;line-height:1.42;font-weight:500;margin-top:30px;color:#bcd6f0}
+.card ul{list-style:none;margin-top:30px}
+.card li{font-size:38px;font-weight:600;line-height:1.35;margin-bottom:18px;color:#d9ebff;padding-right:46px;position:relative}
+.card li:before{content:"";position:absolute;right:0;top:15px;width:22px;height:22px;border-radius:50%;background:#5cf0d2}
+#prog{position:absolute;left:0;width:620px;bottom:70px;display:flex;flex-direction:row-reverse;gap:10px;padding:0 56px 0 46px}
+#prog i{display:block;flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+#prog i b{display:block;height:100%;width:100%;background:#5cf0d2;transform-origin:100% 50%;transform:scaleX(0)}
+#proglab{position:absolute;left:0;width:620px;bottom:100px;text-align:right;padding-right:56px;font-size:26px;color:#7fa6cf;font-weight:600}
+.lab{position:absolute;opacity:0;font-size:34px;font-weight:800;white-space:nowrap;background:rgba(6,16,31,.88);border:2px solid #5cf0d2;border-radius:16px;padding:8px 22px;color:#fff;transform-origin:50% 50%}
+.hud{position:absolute;opacity:0;font-size:30px;font-weight:700;color:#7ff6ff;white-space:nowrap}
+#intro{position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 45%,rgba(10,26,52,.82),rgba(3,8,18,.97));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#intro .t1{font-size:128px;font-weight:900;line-height:1.08;color:#fff;opacity:0}
+#intro .t2{font-size:52px;font-weight:600;color:#5cf0d2;margin-top:34px;opacity:0}
+#intro .t3{font-size:30px;font-weight:500;color:#7fa6cf;margin-top:60px;opacity:0}
+#outro{position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 45%,rgba(10,26,52,.9),rgba(3,8,18,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+#outro .o1{font-size:100px;font-weight:900;color:#fff;opacity:0}
+#outro .o2{font-size:46px;font-weight:600;color:#5cf0d2;margin-top:30px;opacity:0}
+#outro .o3{font-size:30px;font-weight:500;color:#7fa6cf;margin-top:70px;max-width:1200px;line-height:1.5;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="wisdom" data-start="0" data-duration="76" data-width="1920" data-height="1080">
+
+<div id="stage">
+<svg id="svg" width="1300" height="1080" viewBox="0 0 1300 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gGum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a9a"/><stop offset="1" stop-color="#c4566a"/></linearGradient>
+  <linearGradient id="gEnamel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde6ee"/></linearGradient>
+  <linearGradient id="gEnamelV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e3ec"/></linearGradient>
+  <linearGradient id="gRoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e3b4"/><stop offset="1" stop-color="#d7b878"/></linearGradient>
+  <linearGradient id="gBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcc0"/><stop offset="1" stop-color="#d7b58c"/></linearGradient>
+  <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset=".5" stop-color="#aab6c2"/><stop offset="1" stop-color="#6d7a88"/></linearGradient>
+  <linearGradient id="gClot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8f1b2c"/><stop offset="1" stop-color="#c13447"/></linearGradient>
+  <radialGradient id="gNumb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6cc8ff" stop-opacity=".75"/><stop offset="1" stop-color="#6cc8ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ff6ff" stop-opacity=".9"/><stop offset="1" stop-color="#7ff6ff" stop-opacity="0"/></radialGradient>
+  <filter id="fTex" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .22  0 0 0 1.6 -.55" result="t"/>
+    <feComposite in="t" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".45"/></filter>
+  <mask id="mBone" maskUnits="userSpaceOnUse" x="0" y="0" width="1300" height="1080">
+    <rect x="0" y="0" width="1300" height="1080" fill="#fff"/>
+    <rect id="mWin" x="600" y="380" width="0" height="90" rx="26" fill="#000"/>
+  </mask>
+  <clipPath id="cpCut"><rect x="0" y="-80" width="400" height="160"/></clipPath>
+</defs>
+
+<g id="cam">
+  <!-- BONE -->
+  <g id="boneG">
+    <rect id="cavity" x="-10" y="392" width="1320" height="520" fill="#6f1b2a"/>
+    <g mask="url(#mBone)">
+      <path id="bone" d="M-10,392 H1310 V905 H-10 Z" fill="url(#gBone)"/>
+      <path d="M-10,392 H1310 V905 H-10 Z" fill="#fff" filter="url(#fTex)" opacity=".8"/>
+      <path d="M-10,392 H1310" stroke="#b78a5e" stroke-width="10"/>
+      <path d="M-10,905 H1310" stroke="#b78a5e" stroke-width="18"/>
+    </g>
+    <rect id="cavClot" x="600" y="392" width="300" height="215" rx="26" fill="url(#gClot)" opacity="0"/>
+  </g>
+  <!-- NERVE -->
+  <g id="nerve">
+    <path id="nervePath" d="M-10,860 C380,850 640,820 880,712 S1180,610 1310,590" fill="none" stroke="#fff3a8" stroke-width="30" opacity="0" />
+    <path d="M-10,844 C380,834 640,804 880,696 S1180,594 1310,574" fill="none" stroke="#d33f4f" stroke-width="8" opacity=".95"/>
+    <path d="M-10,882 C380,872 640,842 880,734 S1180,632 1310,612" fill="none" stroke="#3f7bd3" stroke-width="9" opacity=".95"/>
+    <path id="nerveMain" d="M-10,862 C380,852 640,822 880,714 S1180,612 1310,592" fill="none" stroke="#ffd84a" stroke-width="20" stroke-linecap="round"/>
+    <path id="nerveHi" d="M-10,857 C380,847 640,817 880,709 S1180,607 1310,587" fill="none" stroke="#fff6c2" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <!-- NUMB aura -->
+  <ellipse id="numb" cx="760" cy="520" rx="380" ry="260" fill="url(#gNumb)" opacity="0"/>
+
+  <!-- MOLAR 1 -->
+  <g transform="translate(230,340)" filter="url(#fSh)">
+    <path d="M-62,0 C-66,60 -60,130 -42,180 C-36,196 -22,196 -20,178 C-14,120 -10,60 -8,0 Z" fill="url(#gRoot)"/>
+    <path d="M8,0 C10,50 22,120 36,170 C44,190 58,186 56,170 C62,110 64,50 62,0 Z" fill="url(#gRoot)"/>
+    <path d="M-72,0 L-72,-60 Q-74,-97 -46,-93 Q-30,-110 -12,-93 Q0,-101 12,-93 Q30,-110 46,-93 Q74,-97 72,-60 L72,0 Z" fill="url(#gEnamelV)"/>
+  </g>
+  <!-- MOLAR 2 -->
+  <g transform="translate(475,340)" filter="url(#fSh)">
+    <path d="M-62,0 C-66,60 -60,130 -42,180 C-36,196 -22,196 -20,178 C-14,120 -10,60 -8,0 Z" fill="url(#gRoot)"/>
+    <path d="M8,0 C10,50 22,120 40,175 C48,195 62,192 60,174 C66,110 64,50 62,0 Z" fill="url(#gRoot)"/>
+    <path d="M-72,0 L-72,-60 Q-74,-97 -46,-93 Q-30,-110 -12,-93 Q0,-101 12,-93 Q30,-110 46,-93 Q74,-97 72,-60 L72,0 Z" fill="url(#gEnamelV)"/>
+  </g>
+
+  <!-- WISDOM TOOTH (horizontal) -->
+  <g id="wt" transform="translate(555,520) rotate(10)">
+    <g id="wtRoots" filter="url(#fSh)">
+      <path d="M150,-52 C210,-50 290,-35 335,-12 C345,-4 338,6 325,6 C270,8 200,0 150,5 Z" fill="url(#gRoot)"/>
+      <path d="M150,8 C220,10 280,25 318,50 C328,60 315,66 305,63 C250,50 190,52 150,55 Z" fill="url(#gRoot)"/>
+    </g>
+    <g id="wtCrown" filter="url(#fSh)">
+      <path d="M152,-60 L40,-62 Q22,-80 12,-58 Q-6,-48 4,-24 Q-8,0 4,24 Q-6,50 12,58 Q22,80 40,62 L152,60 Z" fill="url(#gEnamel)"/>
+      <path d="M60,-30 Q30,0 60,30" fill="none" stroke="#c3d2e0" stroke-width="3" opacity=".8"/>
+    </g>
+    <g id="cutLine" opacity="0">
+      <rect id="cutR" x="146" y="-70" width="10" height="140" fill="#ff3d57" transform-origin="151 -70"/>
+    </g>
+  </g>
+  <g id="wtGlow" opacity="0"><ellipse cx="700" cy="560" rx="260" ry="120" fill="url(#gGlow)"/></g>
+
+  <!-- GUM -->
+  <g id="gumL"><path d="M-10,318 H590 V392 H-10 Z" fill="url(#gGum)"/><path d="M-10,318 H590" stroke="#ffb3be" stroke-width="5"/></g>
+  <g id="gumR"><path d="M1010,330 H1310 V392 H1010 Z" fill="url(#gGum)"/><path d="M1010,330 H1310" stroke="#ffb3be" stroke-width="5"/></g>
+  <g id="flap" transform-origin="1010 392"><path d="M590,330 H1010 V392 H590 Z" fill="url(#gGum)"/><path d="M590,330 H1010" stroke="#ffb3be" stroke-width="5"/></g>
+  <g id="incision" opacity="0"><path id="incPath" d="M590,322 V392 H1010" fill="none" stroke="#ff2e4d" stroke-width="7" stroke-linecap="round" stroke-dasharray="500" stroke-dashoffset="500"/></g>
+  <g id="stitches" opacity="0">
+    <path d="M572,340 Q590,332 608,340 M572,358 Q590,350 608,358 M572,376 Q590,368 608,376" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M572,340 L608,350 M572,358 L608,368 M572,376 L608,386" stroke="#1a1a1a" stroke-width="3" opacity=".7"/>
+  </g>
+
+  <!-- HUD scan -->
+  <g id="hud" opacity="0">
+    <g stroke="#7ff6ff" stroke-width="1.2" opacity=".28" id="grid"></g>
+    <path d="M582,478 v-34 h34 M906,478 v-34 h-34 M582,640 v34 h34 M906,640 v34 h-34" fill="none" stroke="#7ff6ff" stroke-width="6"/>
+    <path id="measure" d="M880,640 V698" stroke="#ff9f43" stroke-width="5" stroke-dasharray="9 7" fill="none"/>
+    <circle cx="880" cy="640" r="8" fill="#ff9f43"/><circle cx="880" cy="698" r="8" fill="#ff9f43"/>
+  </g>
+  <rect id="scanBand" x="0" y="0" width="180" height="1080" fill="url(#gGlow)" opacity="0"/>
+
+  <!-- FX layer -->
+  <g id="fx"></g>
+
+  <!-- TOOLS -->
+  <g id="tSyr" opacity="0" transform="translate(900,260)">
+    <g transform="rotate(-35)">
+      <path d="M0,0 L74,0" stroke="url(#gMetal)" stroke-width="4"/>
+      <rect x="74" y="-9" width="22" height="18" fill="#9aa8b6"/>
+      <rect x="96" y="-19" width="210" height="38" rx="8" fill="#e8f6ff" stroke="#8fb6d4" stroke-width="3"/>
+      <rect id="syrFluid" x="100" y="-14" width="200" height="28" rx="5" fill="#7bd0ff" opacity=".85"/>
+      <rect id="syrPlunger" x="306" y="-5" width="80" height="10" fill="#9aa8b6"/>
+      <rect x="380" y="-26" width="12" height="52" rx="4" fill="#cdd8e2"/>
+    </g>
+  </g>
+  <g id="tScal" opacity="0" transform="translate(590,330)">
+    <g transform="rotate(-78)">
+      <path d="M0,0 L70,-9 L70,9 Z" fill="url(#gMetal)"/>
+      <rect x="70" y="-11" width="40" height="22" fill="#8795a3"/>
+      <rect x="110" y="-15" width="260" height="30" rx="10" fill="#33414f"/>
+      <rect x="130" y="-9" width="200" height="4" fill="#5d7388" opacity=".7"/>
+    </g>
+  </g>
+  <g id="tDrill" opacity="0" transform="translate(700,330)">
+    <g transform="rotate(-62)">
+      <rect x="10" y="-12" width="120" height="24" rx="6" fill="url(#gMetal)"/>
+      <rect x="120" y="-22" width="300" height="44" rx="14" fill="#2f3d4c"/>
+      <rect x="140" y="-14" width="240" height="6" rx="3" fill="#58728b" opacity=".8"/>
+      <rect x="125" y="-25" width="26" height="50" rx="8" fill="#5cf0d2"/>
+      <g id="bur"><circle cx="0" cy="0" r="14" fill="#8e9aa6" stroke="#4d5a68" stroke-width="3"/><path d="M-10,-4 L10,4 M-10,4 L10,-4 M0,-12 V12" stroke="#4d5a68" stroke-width="3"/></g>
+    </g>
+  </g>
+  <g id="tElev" opacity="0" transform="translate(690,470)">
+    <g transform="rotate(-40)">
+      <path d="M0,0 L20,-12 L120,-6 L120,6 L20,12 Z" fill="url(#gMetal)"/>
+      <rect x="120" y="-6" width="90" height="12" fill="#aeb9c4"/>
+      <rect x="210" y="-17" width="190" height="34" rx="14" fill="#33414f"/>
+    </g>
+  </g>
+  <g id="tForc" opacity="0" transform="translate(780,520)">
+    <g transform="rotate(-48)">
+      <path d="M0,-12 L150,-5 L150,0 L0,-3 Z" fill="url(#gMetal)"/>
+      <path d="M0,12 L150,5 L150,0 L0,3 Z" fill="url(#gMetal)"/>
+      <path d="M150,-5 L330,-30 L338,-22 L158,4 Z" fill="#8f9eac"/>
+      <path d="M150,5 L330,30 L338,22 L158,-4 Z" fill="#8f9eac"/>
+      <circle cx="152" cy="0" r="9" fill="#5cf0d2"/>
+    </g>
+  </g>
+  <g id="tIrr" opacity="0" transform="translate(900,300)">
+    <g transform="rotate(-50)">
+      <path d="M0,0 L60,0" stroke="url(#gMetal)" stroke-width="5"/>
+      <rect x="60" y="-8" width="20" height="16" fill="#9aa8b6"/>
+      <rect x="80" y="-17" width="190" height="34" rx="8" fill="#e8f6ff" stroke="#8fb6d4" stroke-width="3"/>
+      <rect x="84" y="-12" width="180" height="24" rx="5" fill="#9fe3ff" opacity=".85"/>
+      <rect x="270" y="-4" width="70" height="8" fill="#9aa8b6"/>
+    </g>
+  </g>
+  <g id="tNeedle" opacity="0" transform="translate(590,355)">
+    <path d="M-40,0 A40,40 0 0 1 40,0" fill="none" stroke="#cfd8e0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M40,0 L75,-60" stroke="#222" stroke-width="3"/>
+  </g>
+</g>
+</svg>
+
+<!-- labels (anatomy) -->
+<div id="l1" class="lab" style="left:1030px;top:128px">חניכיים</div>
+<div id="l2" class="lab" style="left:395px;top:128px">שן טוחנת שנייה</div>
+<div id="l3" class="lab" style="left:540px;top:985px;border-color:#ff9f43">שן בינה כלואה – שוכבת אופקית</div>
+<div id="l4" class="lab" style="left:140px;top:985px;border-color:#ffd84a">עצב הלסת התחתונה</div>
+<div id="l5" class="lab" style="left:1090px;top:985px;border-color:#d7b58c">עצם הלסת</div>
+<svg id="leaders" width="1300" height="1080" style="position:absolute;left:0;top:0;pointer-events:none" viewBox="0 0 1300 1080">
+  <g stroke="#5cf0d2" stroke-width="3" fill="none" opacity="0" id="ldr">
+    <path d="M1090,180 V340"/><path d="M475,180 V260"/>
+    <path d="M760,982 V600" stroke="#ff9f43"/><path d="M250,982 V860" stroke="#ffd84a"/><path d="M1150,982 V800" stroke="#d7b58c"/>
+  </g>
+</svg>
+<div id="hudl" class="hud" style="left:716px;top:868px">קרבה לעצב – מתכננים סביבה</div>
+<div id="hudt" class="hud" style="left:70px;top:40px;font-size:36px">סריקה תלת־ממדית • CBCT</div>
+<div id="numbl" class="lab" style="left:110px;top:40px;border-color:#6cc8ff">אזור מורדם • העצב "ישן"</div>
+<div id="tray" class="lab" style="left:110px;top:40px;border-color:#ff9f43">השן הוצאה בחלקים</div>
+<div id="chip1" class="lab" style="left:80px;top:930px;font-size:30px;border-color:#c13447">יום 1 – קריש דם</div>
+<div id="chip2" class="lab" style="left:490px;top:930px;font-size:30px;border-color:#f08a9a">שבוע – החניכיים נסגרות</div>
+<div id="chip3" class="lab" style="left:880px;top:930px;font-size:30px;border-color:#d7b58c">חודשים – העצם מתמלאת</div>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+  <div class="card" id="c0"><span class="k">הכירו את האזור</span><h2>שן שגדלה על הצד</h2><p>שן הבינה נתקעה אופקית, צמודה לטוחנת שלידה ובקרבת עצב הלסת. לכן אי אפשר פשוט "למשוך".</p></div>
+  <div class="card" id="c1"><span class="k">שלב 1 מתוך 8</span><h2>אבחון ותכנון</h2><p>צילום פנורמי או CT תלת־ממדי ממפה את מיקום השן ואת הקרבה לעצב, ומחליטים על דרך הוצאה בטוחה.</p></div>
+  <div class="card" id="c2"><span class="k">שלב 2 מתוך 8</span><h2>הרדמה מקומית</h2><p>מזריקים חומר הרדמה באזור. מרגישים לחץ ותנועה, אבל לא כאב.</p></div>
+  <div class="card" id="c3"><span class="k">שלב 3 מתוך 8</span><h2>פתיחת חניכיים</h2><p>חתך קטן ומדויק, ואז מרימים את הרקמה כמו דש כדי לחשוף את העצם שמעל השן.</p></div>
+  <div class="card" id="c4"><span class="k">שלב 4 מתוך 8</span><h2>הסרת עצם</h2><p>מקדח כירורגי מקורר במים מסיר שכבה דקה של עצם ופותח "חלון" אל השן.</p></div>
+  <div class="card" id="c5"><span class="k">שלב 5 מתוך 8</span><h2>חלוקת השן</h2><p>חותכים את השן לשניים: הכתר נפרד מהשורשים. כך מוציאים בלי כוח ובלי לפגוע בעצם ובעצב.</p></div>
+  <div class="card" id="c6"><span class="k">שלב 6 מתוך 8</span><h2>הוצאת החלקים</h2><p>מנוף מרים את הכתר בעדינות, ואחריו צבת מוציאה את השורשים, חלק אחר חלק.</p></div>
+  <div class="card" id="c7"><span class="k">שלב 7 מתוך 8</span><h2>ניקוי ושטיפה</h2><p>שוטפים בסליין ומחליקים את קצוות העצם. נוצר קריש דם, והוא פותח את תהליך הריפוי.</p></div>
+  <div class="card" id="c8"><span class="k">שלב 8 מתוך 8</span><h2>תפירה</h2><p>מחזירים את החניכיים למקומן ותופרים. התפרים נספגים לבד או מוסרים כעבור כשבוע.</p></div>
+  <div class="card" id="c9"><span class="k">החלמה</span><h2>אחרי הניתוח</h2>
+    <ul><li>קרח על הלחי בימים הראשונים</li><li>מזון רך וקר, בלי קשית</li><li>בלי עישון ובלי שטיפות חזקות</li><li>משככי כאבים לפי הוראות הרופא</li></ul></div>
+  <div id="proglab">התקדמות הניתוח</div>
+  <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</div>
+
+<div id="intro"><div class="t1">הוצאת שן בינה<br>כלואה אופקית</div><div class="t2">איך זה עובד, צעד אחר צעד</div><div class="t3">אנימציה להסברה</div></div>
+<div id="outro"><div class="o1">פחות פחד. יותר ידע.</div><div class="o2">שואלים את המנתח הכול לפני הניתוח</div><div class="o3">האנימציה להסברה כללית בלבד ואינה תחליף לייעוץ רפואי. כל מקרה שונה, ואת התכנון קובע מנתח פה ולסת לפי הצילומים שלכם.</div></div>
+
+<audio id="mix" src="assets/wisdom.m4a" data-start="0" data-duration="76" data-volume="1"></audio>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+
+// grid for HUD
+(function(){const g=$("#grid");let h="";for(let x=0;x<=1300;x+=50)h+=`<path d="M${x},0V1080"/>`;for(let y=0;y<=1080;y+=50)h+=`<path d="M0,${y}H1300"/>`;g.innerHTML=h;})();
+
+// ---------- helpers ----------
+function cam(t,cx,cy,s,d){ tl.to("#cam",{x:650-s*cx,y:540-s*cy,scale:s,svgOrigin:"0 0",duration:d||1.2,ease:"power3.inOut"},t); }
+function card(id,t0,t1){
+  tl.fromTo(id,{opacity:0,x:60},{opacity:1,x:0,duration:.55,ease:"power3.out"},t0);
+  if(t1) tl.to(id,{opacity:0,x:-40,duration:.4,ease:"power2.in"},t1-.4);
+}
+function prog(i,t0,t1){ tl.to(`#prog i:nth-child(${i}) b`,{scaleX:1,duration:t1-t0,ease:"none"},t0); }
+function lab(id,t0,t1){
+  tl.fromTo(id,{opacity:0,scale:.6,y:14},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(2)"},t0);
+  if(t1) tl.to(id,{opacity:0,duration:.3},t1);
+}
+let pid=0;
+function burst(t,x,y,n,o){
+  o=o||{}; const g=$("#fx");
+  for(let i=0;i<n;i++){
+    const c=document.createElementNS(NS,"circle"); const id="p"+(pid++);
+    c.setAttribute("id",id); c.setAttribute("r",(o.r||4)*(0.5+((i*37)%10)/10)); c.setAttribute("fill",o.c||"#f3dcc0"); c.setAttribute("opacity","0"); g.appendChild(c);
+    const a=(o.a0??-3.14)+((i*53)%100)/100*((o.a1??0)-(o.a0??-3.14)); const d=(o.d||90)*(0.4+((i*29)%10)/10);
+    const dt=t+((i*17)%10)/10*(o.span||0.4);
+    tl.set("#"+id,{attr:{cx:x,cy:y},opacity:0},0);
+    tl.fromTo("#"+id,{attr:{cx:x,cy:y},opacity:.95},{attr:{cx:x+Math.cos(a)*d,cy:y+Math.sin(a)*d+(o.g||30)},opacity:0,duration:o.dur||.7,ease:"power2.out",immediateRender:false},dt);
+  }
+}
+function stream(t,x,y,n,c,dx,dy,dur){ // droplets flowing
+  for(let i=0;i<n;i++) burst(t+i*0.09,x,y,3,{c:c,a0:Math.atan2(dy,dx)-0.25,a1:Math.atan2(dy,dx)+0.25,d:Math.hypot(dx,dy),dur:dur||.5,r:5,g:20,span:.05});
+}
+function shake(t,a){ tl.fromTo("#cam",{rotation:0},{rotation:0,duration:0.01},t); } // reserved
+
+// ---------- initial states ----------
+gsap.set("#cam",{x:0,y:0,scale:1,svgOrigin:"0 0"});
+tl.set("#flap",{rotation:0,svgOrigin:"1010 392"},0);
+gsap.set(["#tSyr","#tScal","#tDrill","#tElev","#tForc","#tIrr","#tNeedle"],{opacity:0});
+tl.set("#cutR",{scaleY:0,svgOrigin:"151 -70"},0);
+gsap.set("#svg",{opacity:0});gsap.set(["#prog","#proglab"],{opacity:0});
+
+// ---------- 0-4.5 INTRO ----------
+tl.fromTo("#intro .t1",{opacity:0,y:50,scale:.94},{opacity:1,y:0,scale:1,duration:1.0,ease:"power3.out"},.3);
+tl.fromTo("#intro .t2",{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:"power3.out"},1.1);
+tl.fromTo("#intro .t3",{opacity:0},{opacity:1,duration:.8},1.8);
+tl.to("#svg",{opacity:1,duration:2.4,ease:"power1.inOut"},1.2);
+tl.to("#intro",{opacity:0,duration:.9,ease:"power2.inOut"},4.0);
+
+// ---------- 4.5-11 ANATOMY ----------
+card("#c0",4.9,11);
+tl.to("#ldr",{opacity:1,duration:.5},5.2);
+lab("#l1",5.4,10.2); lab("#l2",6.4,10.2); lab("#l3",7.6,10.2); lab("#l4",8.8,10.2); lab("#l5",9.4,10.2);
+tl.to("#ldr",{opacity:0,duration:.4},10.3);
+tl.fromTo("#wtGlow",{opacity:0},{opacity:1,duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"},7.4);
+tl.to("#wtGlow",{opacity:0,duration:.3},10.4);
+prog(1,11,17);tl.to(["#prog","#proglab"],{opacity:1,duration:.5},11);tl.to(["#prog","#proglab"],{opacity:0,duration:.4},68.4);
+
+// ---------- 11-17 SCAN ----------
+cam(11,760,560,1.15,1.4);
+card("#c1",11.2,17);
+tl.to("#hud",{opacity:1,duration:.6},11.6);
+lab("#hudt",11.8,16.6);
+tl.fromTo("#scanBand",{opacity:.8,x:-200},{opacity:.8,x:1300,duration:3,ease:"power1.inOut"},12.0);
+tl.to("#scanBand",{opacity:0,duration:.2},15.0);
+tl.fromTo("#hudl",{opacity:0,y:10},{opacity:1,y:0,duration:.5},14.6);
+tl.to("#hudl",{opacity:0,duration:.3},16.7);
+tl.to("#hud",{opacity:0,duration:.5},16.6);
+tl.to("#nerveMain",{filter:"drop-shadow(0 0 8px #ffd84a)",duration:.4,yoyo:true,repeat:3},14.2);
+
+// ---------- 17-23 ANESTHESIA ----------
+cam(17,700,430,1.5,1.2);
+card("#c2",17.2,23);
+tl.set("#tSyr",{x:900,y:260},17);
+tl.to("#tSyr",{opacity:1,duration:.3},17.4);
+tl.to("#tSyr",{x:700,y:342,duration:1.1,ease:"power2.inOut"},17.6);
+tl.to("#syrPlunger",{x:-70,duration:2.2,ease:"none"},19.0);
+tl.to("#syrFluid",{attr:{width:20},duration:2.2,ease:"none"},19.0);
+tl.fromTo("#numb",{opacity:0,scale:.2,svgOrigin:"760 520"},{opacity:1,scale:1,duration:2.4,ease:"power2.out"},19.2);
+stream(19.4,700,342,6,"#8fd8ff",30,40,.6);
+tl.to("#tSyr",{x:900,y:260,opacity:0,duration:.8,ease:"power2.in"},21.7);
+tl.to("#nerveMain",{stroke:"#9aa8c4",duration:1.4},20.8);
+tl.to("#nerveHi",{opacity:.2,duration:1.4},20.8);
+lab("#numbl",21.2,23);
+prog(2,17,23);
+
+// ---------- 23-29 INCISION ----------
+cam(23,800,400,1.55,1.2);
+card("#c3",23.2,29);
+tl.to("#numb",{opacity:.35,duration:.8},23);
+tl.set("#tScal",{x:590,y:290},23.2);
+tl.to("#tScal",{opacity:1,duration:.3},23.3);
+tl.to("#tScal",{x:590,y:388,duration:.9,ease:"power2.inOut"},23.6);
+tl.to("#incision",{opacity:1,duration:.1},23.6);
+tl.to("#incPath",{strokeDashoffset:0,duration:2.0,ease:"none"},24.5);
+tl.to("#tScal",{x:1010,y:392,duration:2.0,ease:"none"},24.5);
+tl.to("#tScal",{opacity:0,y:300,duration:.6},26.6);
+tl.to("#flap",{rotation:55,duration:1.5,ease:"power3.inOut",svgOrigin:"1010 392"},26.4);
+tl.to("#incision",{opacity:0,duration:.4},27.2);
+prog(3,23,29);
+
+// ---------- 29-36 BONE REMOVAL ----------
+cam(29,750,470,1.65,1.2);
+card("#c4",29.2,36);
+tl.set("#tDrill",{x:640,y:300},29.2);
+tl.to("#tDrill",{opacity:1,duration:.3},29.4);
+tl.to("#tDrill",{x:610,y:394,duration:.9,ease:"power2.inOut"},29.7);
+// drilling pass 1: left->right along the top
+tl.to("#mWin",{attr:{width:300},duration:2.2,ease:"none"},30.8);
+tl.to("#tDrill",{x:910,y:394,duration:2.2,ease:"none"},30.8);
+// pass 2: deeper
+tl.to("#mWin",{attr:{height:215},duration:1.6,ease:"none"},33.1);
+tl.to("#tDrill",{x:910,y:600,duration:1.6,ease:"none"},33.1);
+tl.to("#tDrill",{x:740,y:300,opacity:0,duration:.8,ease:"power2.in"},34.9);
+tl.to("#bur",{rotation:360,svgOrigin:"0 0",repeat:14,duration:.18,ease:"none"},30.4);
+for(let i=0;i<9;i++){ const px=610+i*33; burst(30.9+i*.25,px,394,5,{a0:-2.9,a1:-.2,d:70,c:"#f3dcc0",g:40});}
+burst(33.2,910,430,6,{a0:-2.9,a1:-.2,d:60,c:"#f3dcc0"});
+burst(33.9,910,520,6,{a0:-2.9,a1:-.2,d:60,c:"#e8c9a0"});
+for(let i=0;i<6;i++) burst(31+i*.5,640+i*55,380,3,{a0:-2.4,a1:-.7,d:80,c:"#bfeaff",r:3});
+tl.to("#wtGlow",{opacity:.9,duration:.6},34.2);
+tl.to("#wtGlow",{opacity:0,duration:.6},35.2);
+prog(4,29,36);
+
+// ---------- 36-43 SECTIONING ----------
+cam(36,740,540,1.8,1.2);
+card("#c5",36.2,43);
+tl.set("#tDrill",{x:720,y:380,opacity:0},36.2);
+tl.to("#tDrill",{opacity:1,duration:.3},36.4);
+tl.to("#tDrill",{x:714,y:470,duration:.8,ease:"power2.inOut"},36.7);
+tl.to("#cutLine",{opacity:1,duration:.1},37.5);
+tl.to("#cutR",{scaleY:1,duration:2.2,ease:"none",svgOrigin:"151 -70"},37.6);
+tl.to("#tDrill",{x:692,y:607,duration:2.2,ease:"none"},37.6);
+for(let i=0;i<8;i++) burst(37.8+i*.27,714-i*3,485+i*17,4,{a0:-2.8,a1:-.4,d:60,c:"#fff",r:3});
+tl.to("#tDrill",{x:760,y:420,opacity:0,duration:.7,ease:"power2.in"},39.9);
+tl.to("#cutLine",{opacity:0,duration:.3},40.2);
+// crack: crown separates slightly
+tl.fromTo("#wtCrown",{x:0,y:0},{x:-14,y:-6,duration:.25,ease:"back.out(3)"},40.3);
+tl.fromTo("#cam",{x:"+=0"},{x:"+=0",duration:.01},40.3);
+burst(40.3,700,540,10,{a0:-3.14,a1:0,d:70,c:"#ff6b81",r:3});
+prog(5,36,43);
+
+// ---------- 43-50 REMOVAL ----------
+cam(43,740,440,1.45,1.2);
+card("#c6",43.2,50);
+tl.set("#tElev",{x:610,y:420},43.2);
+tl.to("#tElev",{opacity:1,duration:.3},43.4);
+tl.to("#tElev",{x:660,y:520,duration:1.0,ease:"power2.inOut"},43.8);
+tl.to("#tElev",{rotation:-14,svgOrigin:"0 0",duration:.5,yoyo:true,repeat:1},45.0);
+// crown lifts out (local coords, tooth is rotated 10deg)
+tl.to("#wtCrown",{x:-110,y:-330,rotation:-18,svgOrigin:"60 0",opacity:0,duration:1.7,ease:"power2.in"},45.3);
+tl.to("#tElev",{x:560,y:280,opacity:0,duration:.8,ease:"power2.in"},46.1);
+burst(45.4,690,500,8,{a0:-2.8,a1:-.3,d:70,c:"#ff6b81",r:3});
+// forceps remove roots
+tl.set("#tForc",{x:880,y:380},46.6);
+tl.to("#tForc",{opacity:1,duration:.3},46.7);
+tl.to("#tForc",{x:780,y:540,duration:1.0,ease:"power2.inOut"},47.0);
+tl.to("#wtRoots",{x:-90,y:-340,rotation:-14,svgOrigin:"240 0",opacity:0,duration:1.6,ease:"power2.in"},48.3);
+tl.to("#tForc",{x:690,y:300,opacity:0,duration:1.4,ease:"power2.in"},48.3);
+burst(48.3,800,570,10,{a0:-2.8,a1:-.3,d:70,c:"#ff6b81",r:3});
+lab("#tray",49.0,50);
+prog(6,43,50);
+
+// ---------- 50-56 CLEAN ----------
+cam(50,750,500,1.55,1.2);
+card("#c7",50.2,56);
+tl.set("#tIrr",{x:900,y:300},50.2);
+tl.to("#tIrr",{opacity:1,duration:.3},50.4);
+tl.to("#tIrr",{x:820,y:380,duration:.9,ease:"power2.inOut"},50.6);
+stream(51.6,790,402,12,"#9fe3ff",-70,150,.55);
+tl.to("#tIrr",{x:900,y:300,opacity:0,duration:.8,ease:"power2.in"},53.3);
+tl.to("#cavity",{fill:"#8c2434",duration:1.0},52.8);
+tl.fromTo("#cavClot",{opacity:0,scaleY:0.1,svgOrigin:"750 607"},{opacity:.92,scaleY:1,duration:2.2,ease:"power2.out"},53.2);
+prog(7,50,56);
+
+// ---------- 56-62 SUTURE ----------
+cam(56,790,410,1.6,1.2);
+card("#c8",56.2,62);
+tl.to("#flap",{rotation:0,duration:1.3,ease:"power3.inOut",svgOrigin:"1010 392"},56.4);
+tl.set("#tNeedle",{x:590,y:330,rotation:0},57.6);
+tl.to("#tNeedle",{opacity:1,duration:.3},57.7);
+tl.to("#tNeedle",{y:360,rotation:20,duration:.8,ease:"sine.inOut"},58.0);
+tl.to("#tNeedle",{opacity:0,duration:.4},59.4);
+tl.to("#stitches",{opacity:1,duration:.8},58.6);
+tl.fromTo("#stitches",{y:-6},{y:0,duration:.8,ease:"back.out(3)"},58.6);
+tl.to("#tNeedle",{opacity:0},61);
+prog(8,56,62);
+
+// ---------- 62-72 HEAL / OUTRO ----------
+cam(62,650,540,1,1.5);
+card("#c9",62.2,69);
+tl.to("#numb",{opacity:0,duration:.6},62);
+tl.to("#nerveMain",{stroke:"#ffd84a",duration:1.2},62.2);
+tl.to("#nerveHi",{opacity:.8,duration:1.2},62.2);
+lab("#chip1",63.2,69); lab("#chip2",65.0,69); lab("#chip3",66.8,69);
+tl.to("#cavClot",{opacity:.35,duration:2},64.0);
+tl.to("#cavity",{fill:"#d7b58c",duration:3},66.5);
+tl.to("#cavClot",{opacity:0,duration:2},66.5);
+tl.to("#outro",{opacity:1,duration:.7},69);
+tl.fromTo("#outro .o1",{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:"power3.out"},69.3);
+tl.fromTo("#outro .o2",{opacity:0,y:30},{opacity:1,y:0,duration:.7,ease:"power3.out"},70.0);
+tl.fromTo("#outro .o3",{opacity:0},{opacity:1,duration:.7},70.6);
+tl.to({},{duration:.01},76);
+
+window.__timelines["wisdom"]=tl;
+</script>
+</body>
+</html>
