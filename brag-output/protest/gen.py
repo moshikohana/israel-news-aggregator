@@ -60,14 +60,15 @@ html=f'''<!doctype html>
 html,body{{width:1080px;height:1920px;overflow:hidden;background:#04060d}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Heebo","Emo",sans-serif;color:#fff;background:linear-gradient(180deg,#05070f 0%,#0c1530 50%,#1a1022 78%,#2a0f14 100%)}}
 .abs{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
-#glow{{background:radial-gradient(70% 38% at 50% 100%,rgba(255,120,40,.75),rgba(255,80,40,.0) 70%);opacity:.5}}
+#dim{{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.38) 35%,rgba(0,0,0,.45) 70%,rgba(0,0,0,.7))}}
+#glow{{mix-blend-mode:screen;background:radial-gradient(70% 38% at 50% 100%,rgba(255,120,40,.75),rgba(255,80,40,.0) 70%);opacity:.35}}
 #stripe{{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 60px,rgba(255,255,255,0) 60px 120px)}}
 .beam{{position:absolute;top:-200px;width:520px;height:2300px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:.0;transform-origin:50% 0}}
 #strobeL,#strobeR{{position:absolute;top:0;width:340px;height:1920px;opacity:0}}
 #strobeL{{left:0;background:linear-gradient(90deg,rgba(40,90,255,.7),rgba(40,90,255,0))}}
 #strobeR{{right:0;background:linear-gradient(270deg,rgba(255,40,70,.7),rgba(255,40,70,0))}}
 .line{{position:absolute;left:90px;right:90px;top:300px;height:1000px;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0}}
-.txt{{font-size:150px;font-weight:900;line-height:1.08;letter-spacing:-.01em;text-shadow:0 10px 0 rgba(0,0,0,.55),0 0 50px rgba(0,0,0,.6)}}
+.txt{{font-size:150px;font-weight:900;line-height:1.08;letter-spacing:-.01em;text-shadow:0 8px 0 rgba(0,0,0,.7),0 0 60px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}}
 .w{{display:inline-block;opacity:0;margin:0 10px}}
 .w.em{{color:#0b1226;background:#ffd426;padding:0 22px;border-radius:26px;text-shadow:none;transform:rotate(-1.5deg)}}
 .big{{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;opacity:0}}
@@ -79,8 +80,8 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#04060d}}
 </style></head><body>
 <div id="root" data-composition-id="protest" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
 <div id="shake" class="abs">
-<div id="bg" class="abs"></div>
-<div id="stripe" class="abs"></div>
+<video id="bgv" class="clip" src="assets/bg.mp4" muted playsinline data-start="0" data-duration="{D}" data-track-index="0" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>
+<div id="dim" class="abs"></div>
 <div id="glow" class="abs"></div>
 <div class="beam" id="bm1" style="left:-80px"></div><div class="beam" id="bm2" style="right:-80px"></div>
 <div id="strobeL"></div><div id="strobeR"></div>
@@ -95,8 +96,6 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#04060d}}
 <div class="emo" id="e_fist" style="left:760px;top:1000px;font-size:220px">✊</div>
 <div class="emo" id="e_flag" style="left:120px;top:1000px;font-size:200px">🇮🇱</div>
 <div id="beatwrap" class="abs">{lines_html}</div>
-<div id="crowd"><g></g>
-<svg class="abs" id="crsvg" viewBox="0 0 1080 1920" width="1080" height="1920"><g id="c1">{rows[0]}</g><g id="c2">{rows[1]}</g><g id="c3">{rows[2]}</g></svg></div>
 
 </div>
 <div class="abs" id="flash" style="background:#fff;opacity:0"></div>
@@ -116,9 +115,6 @@ document.querySelectorAll(".fl").forEach((f,i)=>{{tl.fromTo(f,{{skewY:-7,scaleX:
 // beats
 BEATS.forEach((t,i)=>{{
   tl.fromTo("#glow",{{opacity:.95}},{{opacity:.5,duration:.35,ease:"power2.out",immediateRender:false}},t);
-  tl.fromTo("#c3",{{y:0}},{{y:-22,duration:.09,yoyo:true,repeat:1,ease:"power1.out",immediateRender:false}},t);
-  tl.fromTo("#c2",{{y:0}},{{y:-14,duration:.1,yoyo:true,repeat:1,ease:"power1.out",immediateRender:false}},t+.02);
-  tl.fromTo("#c1",{{y:0}},{{y:-9,duration:.11,yoyo:true,repeat:1,ease:"power1.out",immediateRender:false}},t+.04);
   tl.fromTo("#beatwrap",{{scale:1.035}},{{scale:1,duration:.3,ease:"power2.out",svgOrigin:"540 800",immediateRender:false}},t);
   if(i%2==0) tl.fromTo("#strobeL",{{opacity:.55}},{{opacity:0,duration:.25,immediateRender:false}},t); else tl.fromTo("#strobeR",{{opacity:.55}},{{opacity:0,duration:.25,immediateRender:false}},t);
 }});

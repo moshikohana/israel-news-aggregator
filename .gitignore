@@ -28,3 +28,5 @@ brag-output/wisdom/.hyperframes/
 brag-output/protest/*.mp4
 brag-output/protest/*.wav
 brag-output/protest/.hyperframes/
+brag-output/protest/media/
+brag-output/protest/assets/bg.mp4
