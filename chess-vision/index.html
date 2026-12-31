@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מאמן שחמט מצלמה</title>
+<style>
+  body { margin:0; background:#111; color:#eee; font:15px system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:10px; }
+  h1 { font-size:20px; margin:6px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  button, select, .file { background:#2a2a2a; color:#eee; border:1px solid #555; border-radius:8px; padding:8px 12px; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+  .file input { display:none; }
+  #status { background:#0d2b16; border:1px solid #1d7a3a; border-radius:8px; padding:10px; font-weight:600; }
+  #stage { position:relative; direction:ltr; }
+  #view { width:100%; display:block; background:#000; border-radius:8px; touch-action:manipulation; }
+  #mini { direction:ltr; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); width:min(100%,320px); aspect-ratio:1; margin:8px auto; }
+  #mini div { display:flex; align-items:center; justify-content:center; font-size:26px; cursor:pointer; background:#eeeed2; color:#000; min-width:0; }
+  #mini div.dark { background:#769656; }
+  #mini div.sel { outline:3px solid #ffd400; outline-offset:-3px; }
+  #mini div.hint { box-shadow:inset 0 0 0 4px #00e676; }
+  #log { direction:ltr; text-align:left; background:#000; color:#9f9; font:12px ui-monospace, monospace; padding:8px; border-radius:8px; max-height:180px; overflow:auto; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>♞ מאמן שחמט מצלמה</h1>
+  <div class="row">
+    <button id="cam">מצלמה</button>
+    <button id="screen">שיתוף מסך / שיחת וידאו</button>
+    <label class="file">קובץ וידאו<input id="file" type="file" accept="video/*"></label>
+    <button id="calibrate" disabled>סימון פינות</button>
+  </div>
+  <div class="row">
+    <label>אני משחק <select id="side"><option value="w">לבן</option><option value="b" selected>שחור</option></select></label>
+    <label><input type="checkbox" id="voice" checked> הקראה</label>
+    <button id="undo">ביטול מהלך</button>
+    <button id="reset">משחק חדש</button>
+    <label>סף זיהוי <input type="range" id="threshold" min="4" max="30" value="9"></label>
+  </div>
+  <div id="status">בחר מקור וידאו כדי להתחיל</div>
+  <div class="row"></div>
+  <div id="stage"><canvas id="view" width="720" height="405"></canvas></div>
+  <div id="mini" aria-label="לוח"></div>
+  <p>אם זיהוי מפספס, לחץ בלוח הקטן על משבצת המוצא ואז על היעד.</p>
+  <div id="log"></div>
+  <video id="video" muted playsinline hidden></video>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
